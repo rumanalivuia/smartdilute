@@ -1,0 +1,50 @@
+{
+  "name": "SmartDilute — Reagent Dilution Calculator",
+  "short_name": "SmartDilute",
+  "description": "Professional reagent dilution calculator for laboratory workflows",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0f14",
+  "theme_color": "#00e5c3",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Free Mode",
+      "short_name": "Free",
+      "description": "Independent volume inputs",
+      "url": "/?mode=free",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Scale Mode",
+      "short_name": "Scale",
+      "description": "Proportional scaling from reference",
+      "url": "/?mode=scale",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ratio Mode",
+      "short_name": "Ratio",
+      "description": "Locked proportions",
+      "url": "/?mode=ratio",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Concentration Mode",
+      "short_name": "Conc",
+      "description": "C1V1=C2V2 targeting",
+      "url": "/?mode=concentration",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ]
+}
