@@ -25,7 +25,7 @@ A unified, premium dilution calculator for laboratory workflows. Combines the be
 - Dark theme with teal accent (#00e5c3)
 - Responsive layout (desktop-first, mobile-friendly)
 - WCAG 2.1 AA accessible
-- PWA ready (offline-capable)
+- PWA manifest (installable)
 
 ## Quick Start
 
@@ -54,7 +54,6 @@ npm run preview
 - **Lucide React** icons
 - **jsPDF** for PDF generation
 - **Vitest** for unit testing (100% engine coverage)
-- **Playwright** for E2E testing
 
 ## Project Structure
 
@@ -94,7 +93,6 @@ const result = calculateFree({
 | `1`-`4` | Switch modes |
 | `Ctrl+Z` | Undo |
 | `Ctrl+Shift+Z` | Redo |
-| `Enter` | Set focused field as driver |
 
 ## License
 
