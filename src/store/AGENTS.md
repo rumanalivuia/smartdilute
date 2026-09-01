@@ -21,7 +21,6 @@ interface AppState {
   history: HistoryEntry[];             // Timestamped calculation history
   historyIndex: number;                // Current position in history (-1 = none)
   presets: Preset[];                   // Saved presets
-  ui: { sidebarOpen: boolean; activeTab: 'presets' | 'history' };
 }
 ```
 
@@ -42,14 +41,12 @@ interface AppState {
 | `undo()` | — | Navigate history back |
 | `redo()` | — | Navigate history forward |
 | `clearHistory()` | — | Clear all history |
-| `toggleSidebar()` | — | Toggle sidebar open/closed |
-| `setActiveTab(tab)` | `'presets'\|'history'` | Switch sidebar tab |
 
 ## Persistence
 
 | Key | Data | Version |
 |-----|------|---------|
-| `smartdilute-state` | Full AppState (input, result, history, presets, ui) | v1 (schema in reducer) |
+| `smartdilute-state` | Full AppState (input, result, history, presets) | v1 (schema in reducer) |
 | Max history entries: 100 (oldest trimmed) |
 
 ## For AI Agents
@@ -90,4 +87,4 @@ actions.setVolume('r1', 50);
 ### External
 - React (createContext, useContext, useReducer, useCallback, useEffect)
 
-<!-- MANUAL: History only adds entries on input changes (not precision-only changes). Presets store full CalculationInput snapshot. UI state (sidebar, tab) also persisted. -->
+<!-- MANUAL: History only adds entries on input changes (not precision-only changes). Presets store full CalculationInput snapshot. -->

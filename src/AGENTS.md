@@ -48,7 +48,7 @@ Main application source directory containing all React components, calculation e
 ### Internal
 - `engine/` — Pure TS calculation functions
 - `store/` — CalculatorContext provider
-- `hooks/` — useCalculator, useHistory, usePresets
+- `hooks/` — useKeyboard
 - `types/` — All shared TypeScript interfaces
 - `utils/` — Storage, formatting helpers
 

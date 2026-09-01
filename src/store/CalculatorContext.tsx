@@ -28,10 +28,7 @@ type Action =
   | { type: 'UNDO' }
   | { type: 'REDO' }
   | { type: 'CLEAR_HISTORY' }
-  | { type: 'HYDRATE'; payload: Partial<AppState> }
-  | { type: 'TOGGLE_SIDEBAR' }
-  | { type: 'SET_ACTIVE_TAB'; payload: 'presets' | 'history' }
-  | { type: 'SET_INPUT'; payload: CalculationInput };
+  | { type: 'HYDRATE'; payload: Partial<AppState> };
 
 const STORAGE_KEY = 'smartdilute-state';
 const MAX_HISTORY = 100;
@@ -44,7 +41,6 @@ function getInitialState(): AppState {
     history: [],
     historyIndex: -1,
     presets: [],
-    ui: { sidebarOpen: false, activeTab: 'presets' },
   };
 }
 
@@ -75,7 +71,6 @@ function saveState(state: AppState) {
       history: state.history.slice(-MAX_HISTORY),
       historyIndex: state.historyIndex,
       presets: state.presets,
-      ui: state.ui,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
   } catch {
@@ -238,24 +233,6 @@ function reducer(state: AppState, action: Action): AppState {
       }
       break;
     }
-
-    case 'SET_INPUT': {
-      newInput = action.payload;
-      const newResult = calculate(newInput);
-      newState = { ...state, currentInput: newInput, currentResult: newResult };
-      newState = addToHistory(newState, newInput, newResult);
-      break;
-    }
-
-    case 'TOGGLE_SIDEBAR': {
-      newState = { ...state, ui: { ...state.ui, sidebarOpen: !state.ui.sidebarOpen } };
-      break;
-    }
-
-    case 'SET_ACTIVE_TAB': {
-      newState = { ...state, ui: { ...state.ui, activeTab: action.payload } };
-      break;
-    }
   }
 
   saveState(newState);
@@ -279,8 +256,6 @@ interface CalculatorContextValue {
     undo: () => void;
     redo: () => void;
     clearHistory: () => void;
-    toggleSidebar: () => void;
-    setActiveTab: (tab: 'presets' | 'history') => void;
   };
 }
 
@@ -313,9 +288,6 @@ export function CalculatorProvider({ children }: { children: ReactNode }) {
     undo: useCallback(() => dispatch({ type: 'UNDO' }), []),
     redo: useCallback(() => dispatch({ type: 'REDO' }), []),
     clearHistory: useCallback(() => dispatch({ type: 'CLEAR_HISTORY' }), []),
-    toggleSidebar: useCallback(() => dispatch({ type: 'TOGGLE_SIDEBAR' }), []),
-    setActiveTab: useCallback((tab: 'presets' | 'history') =>
-      dispatch({ type: 'SET_ACTIVE_TAB', payload: tab }), []),
   };
 
   return (

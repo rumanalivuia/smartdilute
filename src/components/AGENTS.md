@@ -13,13 +13,9 @@ All React UI components for the SmartDilute calculator. Each component is self-c
 | `Layout.tsx` | Root wrapper with max-width container |
 | `ModeSelector.tsx` | 4-mode tab selector (Free/Scale/Ratio/Concentration) |
 | `VolumeInputs.tsx` | 4 reagent inputs + total, driver field indicator, lock toggle |
-| `DriverField.tsx` | Standalone driver field selector with dropdown + value input |
 | `RatioEditor.tsx` | Locked ratio inputs (R1:R2:R3:S) with scale-by-total/reagent |
 | `ConcentrationPanel.tsx` | Target/stock concentration inputs for C1V1=C2V2 mode |
 | `PrecisionControls.tsx` | Decimals (2/3/4) + rounding (Standard/Up) selectors |
-| `PrecisionControl.tsx` | Single precision control sub-component |
-| `RatioInputs.tsx` | Ratio input sub-component with visual bars |
-| `ConcentrationInputs.tsx` | Concentration input sub-component |
 | `SummarySidebar.tsx` | Live stats: total, reagent sum, dilution factor, % bars |
 | `PresetManager.tsx` | Save/load/delete presets with localStorage |
 | `HistoryPanel.tsx` | Undo/redo + timestamped history entries |

@@ -10,20 +10,9 @@ Custom React hooks that encapsulate calculator logic, keyboard shortcuts, and pe
 
 | File | Description |
 |------|-------------|
-| `useCalculator.ts` | Main hook — returns `{ state, actions }` from CalculatorContext |
 | `useKeyboard.ts` | Global keyboard shortcuts: 1-4 modes, ⌘Z/⌘⇧Z undo/redo |
-| `useHistory.ts` | History operations (localStorage, undo/redo) |
-| `usePresets.ts` | Preset operations (save/load/delete) |
 
 ## Hook Details
-
-### `useCalculator()`
-```tsx
-const { state, actions } = useCalculator();
-// state: { currentInput, currentResult, history, historyIndex, presets, ui }
-// actions: { setMode, setVolume, setRatio, setPrecision, setDriver, setConcentration, ... }
-```
-- Throws if used outside CalculatorProvider
 
 ### `useKeyboard()`
 Global event listener for keyboard shortcuts:
@@ -32,30 +21,13 @@ Global event listener for keyboard shortcuts:
 - `3` → Ratio mode
 - `4` → Concentration mode
 - `⌘Z` / `Ctrl+Z` → Undo
-- `⌘⇧Z` / `Ctrl+Y` → Redo
-- `⌘⇧Delete` / `Ctrl+Shift+Delete` → Clear history
+- `⌘⇧Z` / `Ctrl+Shift+Z` → Redo
 - Ignores events when typing in inputs/selects
-
-### `useHistory()`
-- `loadHistory()` — reads from localStorage
-- `saveHistory(history)` — writes to localStorage
-- `addToHistory(input, result)` — adds entry with timestamp
-- `undo()` / `redo()` — navigates history index
-- `clearHistory()` — resets history array
-
-### `usePresets()`
-- `loadPresets()` — reads from localStorage
-- `savePresets(presets)` — writes to localStorage
-- `addPreset(name, input)` — creates preset with UUID + timestamp
-- `deletePreset(id)` — removes preset
 
 ## For AI Agents
 
 ### Working In This Directory
-- Hooks are stateless — they delegate to CalculatorContext or localStorage
-- `useCalculator` must be used within CalculatorProvider
 - `useKeyboard` auto-attaches/detaches on mount/unmount
-- `useHistory`/`usePresets` handle localStorage serialization
 
 ### Testing
 - No dedicated hook tests — covered by engine + integration tests
@@ -70,10 +42,8 @@ Global event listener for keyboard shortcuts:
 
 ### Internal
 - `@/store/CalculatorContext` — useCalculator, context types
-- `@/utils/storage` — localStorage helpers, generateId
-- `@/types` — HistoryEntry, Preset, CalculationInput, CalculationResult
 
 ### External
-- React (useContext, useCallback, useEffect, useState)
+- React (useEffect)
 
-<!-- MANUAL: useKeyboard must be called at app root (App.tsx) for global shortcuts. useHistory/usePresets are used internally by CalculatorContext for persistence. -->
+<!-- MANUAL: useKeyboard must be called at app root (App.tsx) for global shortcuts. -->

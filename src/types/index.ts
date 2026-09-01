@@ -73,10 +73,6 @@ export interface AppState {
   history: HistoryEntry[];
   historyIndex: number;
   presets: Preset[];
-  ui: {
-    sidebarOpen: boolean;
-    activeTab: 'presets' | 'history';
-  };
 }
 
 export const DEFAULT_PRECISION: PrecisionConfig = {
