@@ -97,3 +97,52 @@ const result = calculateFree({
 ## License
 
 MIT
+
+## Architecture
+
+### Pure Engine Pattern
+The calculation engine (`src/engine/`) is decoupled from React:
+
+```
+User Input → React Component → Engine Function (Pure TS) → Store → Render
+```
+
+### Modes
+- **Free**: Independent inputs
+- **Scale**: Proportional scaling
+- **Ratio**: Locked proportions
+- **Concentration**: C₁V₁ = C₂V₂
+
+See `src/engine/modes/` for implementation.
+
+### Testing
+Engine functions have 100% coverage. Run `npm test` or `npm run test:coverage`.
+
+### Extending
+To add a new mode:
+1. Create `src/engine/modes/myMode.ts`
+2. Export from `src/engine/index.ts`
+3. Add to UI in `src/components/ModeSelector.tsx`
+4. Add tests in `src/__tests__/engine.test.ts`
+
+## Presets
+Presets are JSON files stored in localStorage with this format:
+```json
+{
+  "name": "Preset Name",
+  "mode": "free|scale|ratio|concentration",
+  "inputs": { "solute": "...", "solvent": "...", "stock": "..." }
+}
+```
+
+See `src/utils/storage.ts` for preset save/load implementation.
+
+## PDF Export
+Uses jsPDF for PDF generation. Exports include:
+- Calculation summary table
+- Input parameters
+- Result values with units
+- Timestamp and preset name (if saved)
+
+Limitations: PDF export is client-side only and reflects the current
+calculation state at time of export.
